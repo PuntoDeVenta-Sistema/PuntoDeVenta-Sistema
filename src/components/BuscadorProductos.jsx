@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
-import { listarTodo } from '../services/api'
 import { dinero } from '../services/formato'
-import { useConsulta } from '../hooks/useConsulta'
+import { useProductosPaginados } from '../hooks/useProductosPaginados'
 import { Campo, EstadoConsulta, Stock } from './Controles'
 
 export default function BuscadorProductos({
@@ -17,7 +16,6 @@ export default function BuscadorProductos({
 
   const enterPendiente = useRef(null)
 
-
   const criterio = useMemo(
     () => ({
       texto: texto.trim(),
@@ -28,29 +26,7 @@ export default function BuscadorProductos({
     [texto, modo, estado, version]
   )
 
-  const consulta = useConsulta(
-    async (signal) => {
-      await new Promise((resolve) =>
-        setTimeout(resolve, criterio.texto ? 180 : 0)
-      )
-
-      if (signal.aborted) return null
-
-      const productos = await listarTodo(
-        '/producto',
-        {
-          estado: criterio.estado,
-          ...(criterio.texto
-            ? { [criterio.modo]: criterio.texto }
-            : {})
-        },
-        signal
-      )
-
-      return { criterio, productos }
-    },
-    [criterio]
-  )
+  const consulta = useProductosPaginados(criterio)
 
   // Solo utilizar resultados correspondientes a la búsqueda actual.
   const resultadoActual =
@@ -58,12 +34,16 @@ export default function BuscadorProductos({
       ? consulta.datos
       : null
 
-  const productos = resultadoActual?.productos
+  // Evitar mostrar productos de una búsqueda anterior.
+  const productos = resultadoActual
+    ? consulta.productos
+    : null
 
   // Centralizar la selección y limpieza del buscador.
   const elegirProducto = useCallback(
     (producto) => {
       seleccionar(producto)
+      setTexto('')
     },
     [seleccionar]
   )
@@ -127,7 +107,10 @@ export default function BuscadorProductos({
         <Campo label="Buscar por">
           <select
             value={modo}
-            onChange={(evento) => setModo(evento.target.value)}
+            onChange={(evento) => {
+              enterPendiente.current = null
+              setModo(evento.target.value)
+            }}
           >
             <option value="codigo_barras">Código de barras</option>
             <option value="nombre">Nombre</option>
@@ -163,7 +146,10 @@ export default function BuscadorProductos({
         <Campo label="Estado">
           <select
             value={estado}
-            onChange={(evento) => setEstado(evento.target.value)}
+            onChange={(evento) => {
+              enterPendiente.current = null
+              setEstado(evento.target.value)
+            }}
           >
             <option value="1">Activos</option>
             <option value="0">Inactivos</option>
@@ -223,6 +209,32 @@ export default function BuscadorProductos({
             </span>
           </button>
         ))}
+
+        {resultadoActual && consulta.hayMas && (
+          <div
+            ref={consulta.sentinela}
+            className="sentinela-productos"
+          />
+        )}
+
+        {resultadoActual && consulta.cargandoMas && (
+          <p className="cargando-productos">
+            Cargando más productos...
+          </p>
+        )}
+
+        {resultadoActual && consulta.errorMas && (
+          <div className="error-productos">
+            <p>{consulta.errorMas}</p>
+
+            <button
+              type="button"
+              onClick={consulta.recargar}
+            >
+              Reintentar
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )

@@ -17,8 +17,9 @@ export default function Ventas() {
   const [seleccion, setSeleccion] = useState(null)
   const [confirmada, setConfirmada] = useState(null)
 
+
   const bloqueado = Boolean(
-    accion.ocupado || confirmada
+    accion.ocupado || confirmada 
   )
 
   function enfocarBuscador() {
@@ -27,7 +28,6 @@ export default function Ventas() {
 
   function elegir(producto) {
     if (bloqueado) return
-
 
     if (producto.tipo === 'kg') {
       setSeleccion({
@@ -229,7 +229,6 @@ export default function Ventas() {
               <div className="fila">
                 <span>
                   {dinero(subtotalEstimado(linea))}{' '}
-                  <small>estimado</small>
                 </span>
 
                 <button
@@ -253,13 +252,9 @@ export default function Ventas() {
 
           <div className="cobro">
             <div className="total">
-              <span>Total estimado</span>
+              <span>Total</span>
               <strong>{dinero(carrito.total)}</strong>
             </div>
-
-            <p className="nota">
-              El importe definitivo lo confirma el servidor.
-            </p>
 
             <MedioPago
               value={medio}
@@ -268,7 +263,7 @@ export default function Ventas() {
             />
 
             <Aviso>{accion.error}</Aviso>
-
+ 
             {!puesto.comercial && (
               <Aviso tipo="advertencia">
                 Se necesita una licencia vigente o en gracia
@@ -308,30 +303,10 @@ export default function Ventas() {
       )}
 
       {confirmada && (
-        <Modal
-          titulo="Venta confirmada"
+        <ConfirmacionVenta
+          confirmada={confirmada}
           cerrar={cerrarConfirmacion}
-        >
-          <div className="confirmacion">
-            <span>✓</span>
-
-            <p>
-              Venta #{confirmada.id} · Caja #{confirmada.id_caja}
-            </p>
-
-            <strong>{dinero(confirmada.monto)}</strong>
-
-            <p>{confirmada.medio_pago}</p>
-          </div>
-
-          <button
-            className="primario"
-            autoFocus
-            onClick={cerrarConfirmacion}
-          >
-            Continuar vendiendo
-          </button>
-        </Modal>
+        />
       )}
     </>
   )
@@ -444,6 +419,129 @@ function EditorLinea({ linea, cerrar, guardar }) {
             className="primario"
           >
             Guardar línea
+          </button>
+        </div>
+      </form>
+    </Modal>
+  )
+}
+
+function ConfirmacionVenta({ confirmada, cerrar }) {
+  const [montoRecibido, setMontoRecibido] = useState('')
+  const [error, setError] = useState('')
+
+  const formulario = useRef(null)
+
+  const efectivo = confirmada.medio_pago === 'efectivo'
+
+  const vuelto = montoRecibido !== ''
+    ? Number(montoRecibido) - Number(confirmada.monto)
+    : 0
+
+  // Enfocar el primer input al abrir el modal.
+  useEffect(() => {
+    formulario.current?.querySelector('input')?.focus()
+  }, [])
+
+  function manejarTeclado(evento) {
+    if (evento.key === 'Escape') {
+      evento.preventDefault()
+      evento.stopPropagation()
+      cerrar()
+    }
+  }
+
+  function confirmar(evento) {
+    evento.preventDefault()
+    setError('')
+
+    if (efectivo) {
+      const recibido = Number(montoRecibido)
+
+      if (
+        montoRecibido === '' ||
+        !Number.isFinite(recibido) ||
+        recibido < Number(confirmada.monto)
+      ) {
+        setError('El monto recibido es insuficiente.')
+        return
+      }
+    }
+
+    cerrar()
+  }
+
+  return (
+    <Modal
+      titulo="Venta confirmada"
+      cerrar={cerrar}
+    >
+      <form
+        ref={formulario}
+        onSubmit={confirmar}
+        onKeyDown={manejarTeclado}
+      >
+        <div className="confirmacion">
+          <span>✓</span>
+
+          <p>
+            Venta #{confirmada.id} · Caja #{confirmada.id_caja}
+          </p>
+
+          <strong>{dinero(confirmada.monto)}</strong>
+
+          <p>{confirmada.medio_pago}</p>
+
+          {efectivo && (
+            <div className="pago-efectivo">
+              <Campo
+                label="Monto recibido"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+                autoFocus
+                value={montoRecibido}
+                onChange={(evento) => {
+                  setMontoRecibido(evento.target.value)
+                  setError('')
+                }}
+              />
+
+              <div className="vuelto">
+                <span>Vuelto</span>
+
+                <strong>
+                  {dinero(vuelto)}
+                </strong>
+              </div>
+
+              {montoRecibido !== '' && vuelto < 0 && (
+                <Aviso>
+                  El monto recibido es insuficiente.
+                </Aviso>
+              )}
+            </div>
+          )}
+        </div>
+
+        <Aviso>{error}</Aviso>
+
+        <div className="acciones">
+          <button
+            type="submit"
+            className="primario"
+            disabled={
+              efectivo &&
+              (
+                montoRecibido === '' ||
+                !Number.isFinite(Number(montoRecibido)) ||
+                vuelto < 0
+              )
+            }
+            autoFocus={!efectivo}
+          >
+            Continuar vendiendo
           </button>
         </div>
       </form>

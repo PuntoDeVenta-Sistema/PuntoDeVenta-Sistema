@@ -38,18 +38,89 @@ const db = {
     { id: 1, nombre: 'Ana Martínez', nombre_usuario: 'ana', tipo: 'admin', estado: 1, password: '1234' }
   ],
   productos: [
-    { id: 1, nombre: 'Yerba Mate 1 kg', codigo_barras: '000123', tipo: 'unidad', precio: 3000, stock: 10, stock_minimo: 2, estado: 1 }
+    { id: 1, nombre: 'Yerba Mate 1 kg', codigo_barras: '000123', tipo: 'unidad', precio: 3000, stock: 10, stock_minimo: 2, estado: 1 },
+    { id: 2, nombre: 'Azúcar 1 kg', codigo_barras: '000124', tipo: 'unidad', precio: 1500, stock: 20, stock_minimo: 5, estado: 1 },
+    { id: 3, nombre: 'Leche Entera 1 L', codigo_barras: '000125', tipo: 'unidad', precio: 1800, stock: 15, stock_minimo: 5, estado: 1 },
+    { id: 4, nombre: 'Arroz 1 kg', codigo_barras: '000126', tipo: 'unidad', precio: 2000, stock: 12, stock_minimo: 3, estado: 1 },
+    { id: 5, nombre: 'Gaseosa 2.25 L', codigo_barras: '000127', tipo: 'unidad', precio: 3500, stock: 8, stock_minimo: 2, estado: 1 },
+    { id: 6, nombre: 'Pan rallado 500 g', codigo_barras: '000128', tipo: 'unidad', precio: 1200, stock: 25, stock_minimo: 5, estado: 1 },
+    { id: 7, nombre: 'Queso cremoso', codigo_barras: '000129', tipo: 'kg', precio: 8500, stock: 5000, stock_minimo: 1000, estado: 1 },
+    { id: 8, nombre: 'Combo desayuno', codigo_barras: '000130', tipo: 'combo', precio: 5000, stock: 5, stock_minimo: 1, estado: 1 },
   ],
-  recetas: [],
-  sesiones: [],
-  cajas: [],
-  carteras: [],
-  ventas: [],
-  detallesVenta: [],
-  devoluciones: [],
-  detallesDevolucion: [],
-  movimientos: [],
-  movimientosStock: [],
+
+  recetas: [
+    { id_combo: 8, id_componente: 1, cantidad: 1, estado: 1 },
+    { id_combo: 8, id_componente: 2, cantidad: 1, estado: 1 },
+  ],
+
+  sesiones: [
+    { id: 1, id_us: 1, terminal_id: 'TERMINAL-001', fecha_hora_i: '2026-12-20T08:00:00.000Z', fecha_hora_f: null },
+    { id: 2, id_us: null, terminal_id: 'TERMINAL-002', fecha_hora_i: '2026-12-20T09:00:00.000Z', fecha_hora_f: null },
+  ],
+
+  cajas: [
+    { id: 1, id_sesion: 1, id_apertura: 1, fecha_hora_i: '2026-12-20T08:00:00.000Z', id_cierre: null, fecha_hora_f: null, monto_final_efectivo: null },
+    { id: 2, id_sesion: 2, id_apertura: null, fecha_hora_i: '2026-12-20T09:00:00.000Z', id_cierre: null, fecha_hora_f: null, monto_final_efectivo: null },
+  ],
+
+  carteras: [
+    { id: 1, id_caja: 1, nombre: 'efectivo', saldo_inicial: 20000, saldo_actual: 29000, estado: 0 },
+    { id: 2, id_caja: 1, nombre: 'transferencia', saldo_inicial: 0, saldo_actual: 5000, estado: 0 },
+    { id: 3, id_caja: 1, nombre: 'tarjeta', saldo_inicial: 0, saldo_actual: 3500, estado: 0 },
+  ],
+
+  ventas: [
+    { id: 1, id_caja: 1, medio_pago: 'efectivo', monto: 12000, fecha_hora: '2026-12-20T09:00:00.000Z' },
+    { id: 2, id_caja: 1, medio_pago: 'transferencia', monto: 5000, fecha_hora: '2026-12-20T09:30:00.000Z' },
+    { id: 3, id_caja: 1, medio_pago: 'tarjeta', monto: 3500, fecha_hora: '2026-12-20T10:00:00.000Z' },
+    { id: 4, id_caja: 1, medio_pago: 'efectivo', monto: 5000, fecha_hora: '2026-12-20T10:30:00.000Z' },
+    { id: 5, id_caja: 2, medio_pago: 'efectivo', monto: 3000, fecha_hora: '2026-12-20T11:00:00.000Z' },
+  ],
+
+  detallesVenta: [
+    { id: 1, id_venta: 1, id_producto: 1, cantidad: 2, gramos_por_unidad: null, precio_unitario: 3000, subtotal: 6000 },
+    { id: 2, id_venta: 1, id_producto: 2, cantidad: 2, gramos_por_unidad: null, precio_unitario: 1500, subtotal: 3000 },
+    { id: 3, id_venta: 1, id_producto: 1, cantidad: 1, gramos_por_unidad: null, precio_unitario: 3000, subtotal: 3000 },
+
+    { id: 4, id_venta: 2, id_producto: 3, cantidad: 1, gramos_por_unidad: null, precio_unitario: 1800, subtotal: 1800 },
+    { id: 5, id_venta: 2, id_producto: 4, cantidad: 1, gramos_por_unidad: null, precio_unitario: 2000, subtotal: 2000 },
+    { id: 6, id_venta: 2, id_producto: 2, cantidad: 1, gramos_por_unidad: null, precio_unitario: 1200, subtotal: 1200 },
+
+    { id: 7, id_venta: 3, id_producto: 5, cantidad: 1, gramos_por_unidad: null, precio_unitario: 3500, subtotal: 3500 },
+
+    { id: 8, id_venta: 4, id_producto: 7, cantidad: 1, gramos_por_unidad: 500, precio_unitario: 8500, subtotal: 4250 },
+    { id: 9, id_venta: 4, id_producto: 6, cantidad: 1, gramos_por_unidad: null, precio_unitario: 750, subtotal: 750 },
+
+    { id: 10, id_venta: 5, id_producto: 1, cantidad: 1, gramos_por_unidad: null, precio_unitario: 3000, subtotal: 3000 },
+  ],
+
+  devoluciones: [
+    { id: 1, id_venta: 1, id_caja: 1, medio_pago: 'efectivo', monto: 3000, fecha_hora: '2026-12-20T11:00:00.000Z', motivo: 'El cliente devolvió una unidad de yerba.' },
+  ],
+
+  detallesDevolucion: [
+    { id: 1, id_devolucion: 1, id_detalle_venta: 1, id_producto: 1, cantidad: 1, subtotal: 3000, retorna_stock: 1 },
+  ],
+
+  movimientos: [
+    { id: 1, id_caja: 1, medio_pago: 'efectivo', monto: 10000, fecha_hora: '2026-12-20T08:30:00.000Z', motivo: 'Ingreso de efectivo a caja.' },
+    { id: 2, id_caja: 1, medio_pago: 'efectivo', monto: -5000, fecha_hora: '2026-12-20T10:15:00.000Z', motivo: 'Retiro de efectivo para gastos.' },
+    { id: 3, id_caja: 1, medio_pago: 'transferencia', monto: 5000, fecha_hora: '2026-12-20T10:45:00.000Z', motivo: 'Ingreso manual por transferencia.' },
+  ],
+
+  movimientosStock: [
+    { id: 1, id_producto: 1, cantidad: -3, tipo: 'venta', motivo: 'Venta #1', fecha_hora: '2026-12-20T09:00:00.000Z', id_venta: 1, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 2, id_producto: 2, cantidad: -2, tipo: 'venta', motivo: 'Venta #1', fecha_hora: '2026-12-20T09:00:00.000Z', id_venta: 1, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 3, id_producto: 3, cantidad: -1, tipo: 'venta', motivo: 'Venta #2', fecha_hora: '2026-12-20T09:30:00.000Z', id_venta: 2, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 4, id_producto: 4, cantidad: -1, tipo: 'venta', motivo: 'Venta #2', fecha_hora: '2026-12-20T09:30:00.000Z', id_venta: 2, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 5, id_producto: 2, cantidad: -1, tipo: 'venta', motivo: 'Venta #2', fecha_hora: '2026-12-20T09:30:00.000Z', id_venta: 2, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 6, id_producto: 5, cantidad: -1, tipo: 'venta', motivo: 'Venta #3', fecha_hora: '2026-12-20T10:00:00.000Z', id_venta: 3, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 7, id_producto: 7, cantidad: -500, tipo: 'venta', motivo: 'Venta #4 (500 gramos)', fecha_hora: '2026-12-20T10:30:00.000Z', id_venta: 4, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 8, id_producto: 6, cantidad: -1, tipo: 'venta', motivo: 'Venta #4', fecha_hora: '2026-12-20T10:30:00.000Z', id_venta: 4, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+    { id: 9, id_producto: 1, cantidad: -1, tipo: 'venta', motivo: 'Venta #5', fecha_hora: '2026-12-20T11:00:00.000Z', id_venta: 5, id_devolucion: null, terminal_id: 'TERMINAL-002' },
+    { id: 10, id_producto: 1, cantidad: 1, tipo: 'devolucion', motivo: 'Devolución de venta #1', fecha_hora: '2026-12-20T11:00:00.000Z', id_venta: null, id_devolucion: 1, terminal_id: 'TERMINAL-001' },
+    { id: 11, id_producto: 3, cantidad: 5, tipo: 'ajuste', motivo: 'Reposición de mercadería.', fecha_hora: '2026-12-20T12:00:00.000Z', id_venta: null, id_devolucion: null, terminal_id: 'TERMINAL-001' },
+  ],
   tokens: new Map()
 }
 

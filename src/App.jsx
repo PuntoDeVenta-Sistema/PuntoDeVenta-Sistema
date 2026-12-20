@@ -30,7 +30,7 @@ const descripciones = [
   'Cada operación, en detalle.',
   'Una mirada a los números de tu comercio.'
 ]
-const iconos = ['▦', '▤', '▣', '↺', '▥']
+const iconos = ['☰', '▤', '▣', '↺', '▥']
 
 export default function App() {
   const revision = useSyncExternalStore(suscribirSesion, obtenerRevision)
@@ -139,21 +139,22 @@ function Puesto({ sesion }) {
     <ContextoPuesto.Provider value={contexto}>
       <div className={`aplicacion ${expandido ? '' : 'menu-compacto'}`}>
         <aside className="lateral">
-          <div className="marca">
-            <span className="isotipo">m</span>
-            {expandido && (
-              <span>
-                mostrador<small>GESTIÓN DEL COMERCIO</small>
-              </span>
-            )}
-          </div>
           <button
-            className="plegar"
+            type="button"
+            className="marca"
             aria-label={expandido ? 'Contraer menú' : 'Expandir menú'}
             aria-expanded={expandido}
             onClick={() => setExpandido(!expandido)}
+            title={expandido ? 'Contraer menú' : 'Expandir menú'}
           >
-            ☰ {expandido && 'Menú principal'}
+            <span className="isotipo">
+              TMM<span className="isotipo-guion">_</span>
+            </span>
+            {expandido && (
+              <span className="marca-texto">
+                mostrador<small>GESTIÓN DEL COMERCIO</small>
+              </span>
+            )}
           </button>
           <nav aria-label="Secciones">
             {vistas.map((nombre, indice) => (
@@ -185,6 +186,24 @@ function Puesto({ sesion }) {
             )}
           </div>
         </aside>
+
+        <main id="contenido">
+
+          {paginas[vista]}
+
+          <Licencia
+            licencia={licencia}
+            error={errorLicencia}
+            admin={contexto.admin}
+            actualizar={setLicencia}
+          />          
+        </main>
+      </div>
+    </ContextoPuesto.Provider>
+  )
+}
+
+/* 
         <main id="contenido">
           <header className="encabezado">
             <div>
@@ -203,17 +222,4 @@ function Puesto({ sesion }) {
               </strong>
             </div>
           </header>
-
-          {paginas[vista]}
-
-          <Licencia
-            licencia={licencia}
-            error={errorLicencia}
-            admin={contexto.admin}
-            actualizar={setLicencia}
-          />          
-        </main>
-      </div>
-    </ContextoPuesto.Provider>
-  )
-}
+          */

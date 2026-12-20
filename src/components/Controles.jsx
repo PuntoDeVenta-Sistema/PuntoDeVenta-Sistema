@@ -48,9 +48,9 @@ export function EstadoConsulta({
     )
   if (consulta.error)
     return (
-      <Aviso>
+      <Aviso tipo="alert">
         {consulta.error}{' '}
-        <button onClick={consulta.recargar}>Volver a consultar</button>
+        <button className='peligro' onClick={consulta.recargar}>Volver a consultar</button>
       </Aviso>
     )
   if (Array.isArray(consulta.datos) && !consulta.datos.length)

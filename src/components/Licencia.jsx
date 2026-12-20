@@ -41,7 +41,7 @@ export default function Licencia({ licencia, error, admin, actualizar }) {
           </p>
         )}
       </div>
-      {admin && (
+      {requiereAtencion &&(
         <div className="acciones">
           <button
             disabled={accion.ocupado}

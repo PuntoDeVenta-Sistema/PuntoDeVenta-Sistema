@@ -1,15 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;650;700;800&display=swap');
-
 :root {
   font-family: 'DM Sans', system-ui, sans-serif;
-  color: #243b36;
-  background: #f3f6f5;
+  color: #1c3856;
+  background: #f9f8fc;
   font-synthesis: none;
   font-weight: 400;
-  --verde: #166a55;
-  --oscuro: #153c35;
-  --borde: #dce5e1;
-  --suave: #63776f;
+  --verde: #4e7bae;
+  --oscuro: #1c3856;
+  --borde: #dce6f2;
+  --suave: #5a738f;
 }
 * {
   box-sizing: border-box;
@@ -27,7 +26,7 @@ textarea {
 button,
 .boton-archivo {
   border: 1px solid var(--borde);
-  background: white;
+  background: #f9f8fc;
   border-radius: 9px;
   padding: 10px 14px;
   cursor: pointer;
@@ -40,8 +39,8 @@ button,
 }
 button:hover,
 .boton-archivo:hover {
-  background: #edf5f1;
-  border-color: #aac8b9;
+  background: #bdd7f2;
+  border-color: #4e7bae;
 }
 button:disabled,
 .boton-archivo:has(input:disabled) {
@@ -49,19 +48,24 @@ button:disabled,
   cursor: not-allowed;
 }
 button.primario {
-  color: white;
+  color: #f9f8fc;
   background: var(--verde);
   border-color: var(--verde);
 }
 button.primario:hover {
-  background: #105b48;
+  background: #1c3856;
+  border-color: #1c3856;
 }
 button.peligro {
-  color: #ab362c;
+  color: #806020;
   margin-left: 8px;
 }
+button.peligro:hover {
+  background: #faf7ef;
+  border-color: #ecdba7;
+}
 :focus-visible {
-  outline: 3px solid #3686dc;
+  outline: 3px solid #4e7bae;
   outline-offset: 3px;
 }
 input,
@@ -69,16 +73,16 @@ select,
 textarea {
   width: 100%;
   min-width: 0;
-  background: #fff;
-  color: #243b36;
+  background: #f9f8fc;
+  color: #1c3856;
   padding: 11px 12px;
-  border: 1px solid #c9d7cf;
+  border: 1px solid #c8d9ec;
   border-radius: 8px;
 }
 select {
   appearance: none;
   padding-right: 34px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23334c43' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%231C3856' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
 }
@@ -137,7 +141,7 @@ small {
 }
 .lateral {
   background: var(--oscuro);
-  color: #e1ede7;
+  color: #f9f8fc;
   padding: 32px 16px 20px;
   display: flex;
   flex-direction: column;
@@ -145,36 +149,61 @@ small {
   position: sticky;
   top: 0;
 }
-.marca {
+.lateral .marca {
+  /* Reset de botón (para que no parezca un botón nativo) */
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+
+  /* Tu estilo exacto */
   display: flex;
+  flex-direction: column;
   gap: 10px;
   align-items: center;
-  padding: 0 9px 38px;
+  padding: 12px 9px 10px; /* un poco de padding arriba para que el fondo #010101 respire */
   font-family: 'Manrope', sans-serif;
   font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-.isotipo {
-  display: grid;
-  place-items: center;
-  background: #c8ecac;
-  color: #153c35;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
+  background: #080d15;
   border-radius: 12px;
-  font-size: 2rem;
-  padding-bottom: 6px;
+  transition: opacity 0.15s ease;
+  margin-bottom: 14px;
 }
+
+.marca:hover {
+  opacity: 0.9;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.isotipo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.isotipo-guion {
+  color: #34d399;
+}
+
 .marca small {
-  color: #a9c6b9;
+  color: #bdd7f2;
   font-size: 0.64rem;
   letter-spacing: 0.13em;
   margin-top: 5px;
 }
 .lateral .plegar {
-  color: #afc9bd;
+  color: #bdd7f2;
   padding: 9px 12px;
   font-size: 0.85rem;
   margin-bottom: 14px;
@@ -194,7 +223,7 @@ small {
   gap: 13px;
   align-items: center;
   padding: 14px 13px;
-  color: #c3d6cd;
+  color: #d6e6f7;
   font-size: 0.9rem;
   white-space: nowrap;
 }
@@ -204,29 +233,30 @@ small {
   text-align: center;
 }
 .lateral nav button.activo {
-  background: #2b5547;
-  color: #e6ffce;
-  box-shadow: inset 3px 0 #c8ecac;
+  background: #4e7bae;
+  color: #f9f8fc;
+  box-shadow: inset 3px 0 #bdd7f2;
 }
 .lateral nav button:hover {
-  background: #224b40;
+  background: rgba(78, 123, 174, 0.35);
 }
 .usuario-lateral {
   margin-top: auto;
   padding: 20px 8px 0;
-  border-top: 1px solid #3a5a4f;
+  border-top: 1px solid rgba(189, 215, 242, 0.25);
   display: flex;
   gap: 10px;
   align-items: center;
   font-size: 0.9rem;
 }
 .usuario-lateral small {
-  color: #afc9bd;
+  color: #bdd7f2;
   text-transform: capitalize;
 }
 .avatar {
-  border: 1px solid #638274;
-  background: #2b5547;
+  border: 1px solid #bdd7f2;
+  background: #4e7bae;
+  color: #f9f8fc;
   border-radius: 50%;
   width: 38px;
   height: 38px;
@@ -244,6 +274,7 @@ small {
 .menu-compacto .marca {
   padding-left: 0;
   justify-content: center;
+  padding-bottom: 12px;
 }
 main {
   padding: 35px clamp(20px, 3vw, 44px);
@@ -266,7 +297,7 @@ main {
 }
 .sobretitulo {
   font-size: 0.72rem;
-  color: #587269;
+  color: #4e7bae;
   font-weight: 700;
   letter-spacing: 0.13em;
   display: block;
@@ -330,8 +361,8 @@ main {
   padding: 24px;
   border: 1px solid var(--borde);
   border-radius: 14px;
-  background: white;
-  box-shadow: 0 3px 7px #183c3503;
+  background: #f9f8fc;
+  box-shadow: 0 3px 7px rgba(28, 56, 86, 0.03);
   min-width: 0;
 }
 .cabecera-panel {
@@ -346,9 +377,9 @@ main {
 }
 .etiqueta {
   display: inline-block;
-  color: #526c60;
-  background: #eff4f1;
-  border: 1px solid #e0e9e3;
+  color: #1c3856;
+  background: rgba(189, 215, 242, 0.35);
+  border: 1px solid #bdd7f2;
   border-radius: 6px;
   padding: 4px 8px;
   font-size: 0.8rem;
@@ -398,15 +429,15 @@ main {
   text-align: left;
   width: 100%;
   border: 1px solid transparent;
-  border-bottom-color: #edf1ee;
+  border-bottom-color: #e4ecf5;
   border-radius: 9px;
   padding: 16px 9px;
   gap: 14px;
 }
 .producto.seleccionado,
 .seleccionado {
-  border-color: #99bdaa;
-  background: #edf6ef;
+  border-color: #4e7bae;
+  background: rgba(189, 215, 242, 0.35);
 }
 .tipo-producto {
   display: grid;
@@ -415,18 +446,18 @@ main {
   height: 45px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #edf2f8;
-  color: #617c99;
+  background: #bdd7f2;
+  color: #1c3856;
   font-size: 1.2rem;
   font-weight: 500;
 }
 .tipo-producto.kg {
-  background: #f0f4e5;
-  color: #7b8a4a;
+  background: #e3effb;
+  color: #4e7bae;
 }
 .tipo-producto.combo {
-  background: #f4ecf6;
-  color: #9974a0;
+  background: #1c3856;
+  color: #bdd7f2;
 }
 .producto-nombre {
   flex: 1;
@@ -446,7 +477,7 @@ main {
 }
 .stock {
   font-size: 0.78rem;
-  color: #517861;
+  color: #4e7bae;
   display: inline-block;
   margin-top: 3px;
 }
@@ -464,9 +495,9 @@ main {
 kbd {
   font: inherit;
   font-size: 0.75rem;
-  background: white;
-  border: 1px solid #cbd7cf;
-  box-shadow: 0 2px #dce4df;
+  background: #f9f8fc;
+  border: 1px solid #c8d9ec;
+  box-shadow: 0 2px #dce6f2;
   padding: 3px 5px;
   border-radius: 4px;
 }
@@ -483,7 +514,7 @@ kbd {
   font-size: 0.95rem;
 }
 .vacio h3 {
-  color: #40584d;
+  color: #1c3856;
   margin: 12px 0 6px;
 }
 .carrito-vacio {
@@ -496,9 +527,9 @@ kbd {
   margin: 0 auto 16px;
   width: 64px;
   height: 64px;
-  background: #f1f5f2;
+  background: rgba(189, 215, 242, 0.35);
   border-radius: 20px;
-  color: #789884;
+  color: #4e7bae;
 }
 .carrito-vacio p {
   max-width: 220px;
@@ -580,9 +611,10 @@ kbd {
 .aviso {
   padding: 12px 14px;
   margin: 12px 0;
-  border: 1px solid #ecc8c3;
-  background: #fff0ee;
-  color: #9c3328;
+  border: 1px solid;
+  background: #fff6df;
+  border-color: #ecdba7;
+  color: #806020;
   border-radius: 8px;
   font-size: 0.9rem;
   line-height: 1.5;
@@ -786,9 +818,7 @@ dialog::backdrop {
     padding-left: 10px;
     padding-right: 10px;
   }
-  .marca {
-    font-size: 1.35rem;
-  }
+
   .lateral nav button {
     font-size: 0.8rem;
     gap: 8px;
@@ -818,7 +848,7 @@ dialog::backdrop {
     height: auto;
     padding: 12px;
   }
-  .marca {
+  .lateral .marca {
     padding-bottom: 12px;
     justify-content: flex-start;
   }
